@@ -1,0 +1,598 @@
+<!doctype html>
+<!--
+  Portfolio Concept — Max Verstappen
+  Designed & Built by Dinesh Kumthekar (© 2026)
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="author" content="Dinesh Kumthekar" />
+    <title>Max Verstappen</title>
+    <meta
+      name="description"
+      content="Editorial telemetry portfolio concept for Max Verstappen: four-time Formula 1 World Champion, 76 Grand Prix victories, 51 poles, and 141 podiums through the 2026 season."
+    />
+    <meta name="theme-color" content="#05070C" />
+
+    <!-- Fonts: Motorsport Editorial Display + Swiss Sans + Telemetry Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;0,900;1,700;1,800;1,900&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/live-scenes.css" />
+  </head>
+  <body class="preloader-active">
+    <!-- Subtle Film Grain -->
+    <div class="grain-overlay" aria-hidden="true"></div>
+
+    <!-- Sector Scroll Progress -->
+    <div class="sector-progress" aria-hidden="true">
+      <div class="sector-progress__fill" id="sectorProgress"></div>
+    </div>
+
+    <!-- Custom Telemetry Cursor -->
+    <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+    <div class="cursor-ring" id="cursorRing" aria-hidden="true">
+      <span id="cursorLabel"></span>
+    </div>
+
+    <!-- 5-Red-Light Start Gantry Preloader -->
+    <div class="preloader" id="preloader" role="status" aria-label="Loading Max Verstappen portfolio">
+      <div class="gantry" aria-hidden="true">
+        <div class="gantry__pod"><div class="gantry__lamp"></div><div class="gantry__lamp"></div></div>
+        <div class="gantry__pod"><div class="gantry__lamp"></div><div class="gantry__lamp"></div></div>
+        <div class="gantry__pod"><div class="gantry__lamp"></div><div class="gantry__lamp"></div></div>
+        <div class="gantry__pod"><div class="gantry__lamp"></div><div class="gantry__lamp"></div></div>
+        <div class="gantry__pod"><div class="gantry__lamp"></div><div class="gantry__lamp"></div></div>
+      </div>
+      <div class="preloader__label" id="preloaderLabel">
+        <strong>SEQUENCE 00</strong> · FORMATION LAP
+      </div>
+      <button type="button" class="preloader__skip" id="preloaderSkip">Skip Start →</button>
+    </div>
+
+    <!-- Persistent Pit-Wall Navigation -->
+    <header class="site-header" id="siteHeader">
+      <div class="nav-inner">
+        <a href="#top" class="brand" aria-label="Dinesh Kumthekar Home">
+          <span class="brand__mark">MV</span>
+          <span>Dinesh <span class="brand__num">Kumthekar</span></span>
+        </a>
+
+        <div class="nav-status" aria-hidden="true">
+          <span class="status-dot"></span>
+          <span>2026 SEASON · ARCHIVE LIVE</span>
+        </div>
+
+        <nav aria-label="Primary Navigation">
+          <ul class="nav-links" id="navLinks">
+            <li><a href="#profile">Profile</a></li>
+            <li><a href="#career">Career</a></li>
+            <li><a href="#circuits">Circuits</a></li>
+            <li><a href="#records">Records</a></li>
+            <li><a href="#archive">Archive</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-actions">
+          <button
+            type="button"
+            class="sfx-btn"
+            id="sfxToggle"
+            aria-pressed="false"
+            aria-label="Toggle subtle audio feedback"
+          >
+            <span id="sfxDot">●</span>
+            <span id="sfxText">SFX OFF</span>
+          </button>
+          <button type="button" class="btn btn--primary btn--sm" data-open-inquiry>
+            Inquire
+          </button>
+          <button
+            type="button"
+            class="menu-toggle"
+            id="menuToggle"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="7" x2="21" y2="7" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="17" x2="21" y2="17" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+      <button type="button" class="mobile-drawer__close" id="menuClose" aria-label="Close menu">✕</button>
+      <ul class="mobile-drawer__links">
+        <li><a href="#profile" data-drawer-link><span>01</span>Profile</a></li>
+        <li><a href="#career" data-drawer-link><span>02</span>Career</a></li>
+        <li><a href="#circuits" data-drawer-link><span>03</span>Circuits</a></li>
+        <li><a href="#records" data-drawer-link><span>04</span>Records</a></li>
+        <li><a href="#archive" data-drawer-link><span>05</span>Archive</a></li>
+      </ul>
+      <div style="display: flex; flex-direction: column; gap: 12px;">
+        <button type="button" class="btn btn--primary" data-open-inquiry data-drawer-link>
+          Media &amp; Partnership Inquiry
+        </button>
+        <p class="mono" style="font-size: 10px; color: var(--dim); letter-spacing: 0.16em;">
+          CAR #03 · ORACLE RED BULL RACING (FORD) · 4× WDC
+        </p>
+      </div>
+    </div>
+
+    <main id="top">
+      <!-- ===============================================================
+           HERO — FULL-BLEED KINETIC EDITORIAL
+           =============================================================== -->
+      <section class="hero" aria-label="Hero">
+        <div class="hero__media" id="heroMedia">
+          <!-- Unified aspect-locked photo + pixel-locked optical FX plate -->
+          <div class="hero__plate-wrap" id="heroPlateWrap">
+            <div class="hero__plate" id="heroPlate">
+              <img
+                src="assets/images/hero-max.jpg"
+                alt="Max Verstappen walking through heavy rain past a glowing red Formula 1 rear rain light"
+                class="hero__img"
+                id="heroImg"
+                loading="eager"
+              />
+              <!-- Optical FX locked to exact light sources in hero-max.jpg -->
+              <div class="fx-light fx-light--ers" id="fxErsLight" aria-hidden="true"></div>
+              <div class="fx-light fx-light--endplate" aria-hidden="true"></div>
+              <div class="fx-light fx-light--anamorphic" id="fxAnamorphic" aria-hidden="true"></div>
+              <div class="fx-light fx-light--neon" aria-hidden="true"></div>
+              <div class="fx-light fx-light--visor" aria-hidden="true"></div>
+              <div class="fx-light fx-light--wetfloor" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <!-- Drifting Volumetric Pit-Lane Rain Mist -->
+          <div class="hero__mist hero__mist--back" aria-hidden="true"></div>
+          <div class="hero__mist hero__mist--front" aria-hidden="true"></div>
+
+          <!-- Seamless Editorial Scrim & Blueprint Grid -->
+          <div class="hero__scrim"></div>
+          <div class="hero__grid"></div>
+
+          <!-- Real-Time 60fps Optically-Lit Volumetric Rain Canvas -->
+          <canvas class="hero__rain-canvas" id="heroRainCanvas" aria-hidden="true"></canvas>
+
+          <!-- Subtle Wet Cinema Lens Vignette & Micro-Grain Sheen -->
+          <div class="hero__vignette" aria-hidden="true"></div>
+        </div>
+
+        <div class="hero__watermark" id="heroWatermark" aria-hidden="true">03</div>
+
+        <div class="hero__coords" aria-hidden="true">
+          <span>CHASSIS · <strong>RB22</strong></span>
+          <span>CAR NO. · <strong>#03</strong></span>
+          <span>4× WORLD CHAMPION</span>
+          <span>52.3888° N · 4.5409° E</span>
+        </div>
+
+        <div class="hero__content">
+          <div class="hero__badge" data-reveal>
+            <span>4× F1 World Champion</span>
+            <span class="sep">/</span>
+            <span>2021–2024</span>
+            <span class="sep">/</span>
+            <span>Red Bull Ford RB22</span>
+          </div>
+
+          <h1 class="hero__title">
+            <span class="hero__line"><span>MAX</span></span>
+            <span class="hero__line hero__line--outline"><span>VERSTAPPEN</span></span>
+          </h1>
+
+          <div class="hero__subrow">
+            <p class="hero__tagline">
+              Twelve seasons. <strong>76 Grand Prix victories.</strong> Engineered on the razor edge of braking zones, wet-weather instinct, and championship composure.
+            </p>
+            <div class="hero__cta">
+              <a href="#career" class="btn btn--primary" data-cursor="EXPLORE">
+                Explore Career
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                  <path d="M5 12h14M13 5l7 7-7 7" />
+                </svg>
+              </a>
+              <a href="#circuits" class="btn btn--ghost" data-cursor="TELEMETRY">
+                Circuit Telemetry Lab
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Live Telemetry Strip -->
+        <div class="telemetry-strip">
+          <div class="telemetry-strip__grid" id="heroStatsGrid">
+            <!-- Populated dynamically from js/data.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Kinetic Marquee Ribbon -->
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__track">
+          <span class="marquee__item">4× World Drivers’ Champion</span>
+          <span class="marquee__item">76 Grand Prix Victories</span>
+          <span class="marquee__item">19 Wins · 2023 Record</span>
+          <span class="marquee__item">10 Consecutive Wins</span>
+          <span class="marquee__item">Youngest GP Winner · 18Y 228D</span>
+          <span class="marquee__item">3,785.5 Career Points</span>
+          <span class="marquee__item">RB22 · Car #03</span>
+          <span class="marquee__item">4× World Drivers’ Champion</span>
+          <span class="marquee__item">76 Grand Prix Victories</span>
+          <span class="marquee__item">19 Wins · 2023 Record</span>
+          <span class="marquee__item">10 Consecutive Wins</span>
+          <span class="marquee__item">Youngest GP Winner · 18Y 228D</span>
+          <span class="marquee__item">3,785.5 Career Points</span>
+          <span class="marquee__item">RB22 · Car #03</span>
+        </div>
+      </div>
+
+      <!-- ===============================================================
+           01 — DRIVER PROFILE & MANIFESTO
+           =============================================================== -->
+      <section class="section" id="profile">
+        <div class="container">
+          <div class="profile-grid">
+            <div class="helmet-frame reticle-box" id="helmetFrame" data-reveal="left">
+              <img
+                src="assets/images/helmet-profile.jpg"
+                alt="Editorial studio portrait of a carbon-fiber midnight navy, crimson, and gold Formula 1 racing helmet"
+                loading="lazy"
+              />
+              <div class="helmet-frame__hud">
+                <div>
+                  <div class="helmet-frame__tag">Official Dossier · 2026</div>
+                  <div class="helmet-frame__sub">NL · HASSELT → MONACO · HOVER PINS</div>
+                </div>
+                <div class="helmet-frame__num">03</div>
+              </div>
+            </div>
+
+            <div data-reveal style="--reveal-delay: 120ms">
+              <div class="eyebrow">01 / Driver Profile</div>
+              <h2 class="manifesto-lead">
+                Relentless. Calculated. <em>Unapologetic.</em>
+              </h2>
+              <p class="manifesto-body" id="manifestoBody"></p>
+              <div class="spec-grid" id="driverSpecs"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           02 — CAREER PROGRESSION & TELEMETRY CHART (2015–2026)
+           =============================================================== -->
+      <section class="section section--alt" id="career">
+        <div class="container">
+          <div class="section-header" data-reveal>
+            <div>
+              <div class="eyebrow">02 / Career Progression</div>
+              <h2 class="section-title">Twelve <span class="gold">Seasons</span></h2>
+            </div>
+            <p class="section-desc">
+              Every chapter from Toro Rosso’s teenage debut in 2015 through the four-title dynasty and the 2026 Red Bull Ford reset. Click any bar or year to inspect the season dossier.
+            </p>
+          </div>
+
+          <div class="career-controls" data-reveal>
+            <div class="segmented" role="tablist" aria-label="Filter career era">
+              <button type="button" class="is-active" data-era="all">All (2015–26)</button>
+              <button type="button" data-era="prodigy">Prodigy (15–20)</button>
+              <button type="button" data-era="dynasty">Dynasty (21–24)</button>
+              <button type="button" data-era="new-era">New Era (25–26)</button>
+            </div>
+
+            <div class="segmented" role="tablist" aria-label="Chart metric">
+              <button type="button" class="is-active" data-metric="wins">Wins</button>
+              <button type="button" data-metric="points">Points</button>
+              <button type="button" data-metric="podiums">Podiums</button>
+            </div>
+          </div>
+
+          <div class="chart-panel reticle-box" data-reveal>
+            <div class="chart-panel__top">
+              <div class="chart-panel__label" id="chartLabel">
+                Annual Grand Prix Victories · 2015–2026
+              </div>
+              <div class="chart-legend">
+                <span><i class="legend-dot" style="background: var(--gold)"></i>WDC Title Year</span>
+                <span><i class="legend-dot" style="background: var(--crimson)"></i>Standard Season</span>
+              </div>
+            </div>
+            <div class="career-svg-wrap" id="careerChartWrap"></div>
+          </div>
+
+          <!-- Active Season Spotlight -->
+          <div class="season-spotlight" id="seasonSpotlight" data-reveal></div>
+
+          <!-- Year Scrubber Strip -->
+          <div class="season-scrubber" id="seasonScrubber" role="tablist" aria-label="Select season year"></div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           03 — CIRCUIT MASTERY & TELEMETRY LAB
+           =============================================================== -->
+      <section class="section" id="circuits">
+        <div class="container">
+          <div class="section-header" data-reveal>
+            <div>
+              <div class="eyebrow">03 / Domains of Dominance</div>
+              <h2 class="section-title">Circuit <span class="accent">Telemetry</span></h2>
+            </div>
+            <p class="section-desc">
+              Seven iconic Grand Prix venues where Verstappen’s braking confidence and tyre feel have delivered 30 combined victories. Select a circuit to run an animated lap trace.
+            </p>
+          </div>
+
+          <div class="circuit-lab reticle-box" data-reveal>
+            <div class="circuit-list" id="circuitList" role="tablist" aria-label="Select circuit"></div>
+
+            <div class="circuit-stage">
+              <div class="circuit-stage__hud">
+                <span id="stageCode">YAS · LIVE LAP SIMULATION</span>
+                <span id="stageCoords" class="mono">24.4672° N · 54.6031° E</span>
+              </div>
+
+              <svg
+                class="circuit-svg"
+                viewBox="0 0 600 370"
+                id="circuitSvg"
+                role="img"
+                aria-label="Interactive animated circuit layout"
+              >
+                <defs>
+                  <filter id="glowDot" x="-100%" y="-100%" width="300%" height="300%">
+                    <feGaussianBlur stdDeviation="4.5" result="blur" />
+                    <feMerge>
+                      <feMergeNode in="blur" />
+                      <feMergeNode in="SourceGraphic" />
+                    </feMerge>
+                  </filter>
+                </defs>
+                <path id="trackBase" class="track-base" d="" />
+                <path id="trackLine" class="track-line" d="" />
+                <path id="trackDash" class="track-dash" d="" />
+                <circle id="startMarker" r="5.5" fill="#F5C518" stroke="#05070C" stroke-width="2" />
+                <circle id="paceDot" r="7" fill="#FFFFFF" filter="url(#glowDot)" />
+                <circle id="paceHalo" r="14" fill="none" stroke="#FF2138" stroke-width="1.5" opacity="0.7" />
+              </svg>
+
+              <div class="circuit-sectors" id="circuitSectors"></div>
+            </div>
+
+            <div class="circuit-dossier" id="circuitDossier"></div>
+          </div>
+
+          <!-- Illustrative Qualifying Telemetry Trace -->
+          <div class="trace-strip" data-reveal>
+            <div class="trace-strip__head">
+              <span>Speed / Throttle / Brake Profile · <strong id="traceCircuitName" style="color: #fff">Yas Marina</strong></span>
+              <span style="display: inline-flex; gap: 16px; align-items: center;">
+                <span><i class="legend-dot" style="background: #F4F6FA"></i>Speed</span>
+                <span><i class="legend-dot" style="background: #22D37A"></i>Throttle</span>
+                <span><i class="legend-dot" style="background: #E80D24"></i>Brake</span>
+                <span style="color: var(--dim)">Illustrative Trace</span>
+              </span>
+            </div>
+            <canvas class="trace-canvas" id="traceCanvas" aria-label="Illustrative telemetry trace graph"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           04 — RECORDS & ICONIC MOMENTS BENTO
+           =============================================================== -->
+      <section class="section section--alt" id="records">
+        <div class="container">
+          <div class="section-header" data-reveal>
+            <div>
+              <div class="eyebrow">04 / Benchmarks &amp; Lore</div>
+              <h2 class="section-title">Unbroken <span class="accent">Records</span></h2>
+            </div>
+            <p class="section-desc">
+              Career-defining drives and historic statistical ceilings set across eleven years with Red Bull Racing. Select any dossier card for the full breakdown.
+            </p>
+          </div>
+
+          <div class="bento-grid" id="recordsBento">
+            <!-- Populated dynamically + 4 typographic record tiles -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           05 — IDENTITY & LIVERY ARCHIVE
+           =============================================================== -->
+      <section class="section" id="archive">
+        <div class="container">
+          <div class="section-header" data-reveal>
+            <div>
+              <div class="eyebrow">05 / Identity Archive</div>
+              <h2 class="section-title">Plates &amp; <span class="gold">Editions</span></h2>
+            </div>
+            <p class="section-desc">
+              From the bold Dutch #33 of his teenage breakthrough, to four seasons wearing #01, to the #03 emblem launching the 2026 Ford era.
+            </p>
+          </div>
+
+          <div class="archive-grid reticle-box" id="archiveGrid" data-reveal>
+            <div class="archive-stage" id="archiveStage">
+              <img
+                src="assets/images/archive-car.jpg"
+                alt="Visual identity showcase for Max Verstappen eras"
+                class="archive-stage__img"
+                id="archiveImg"
+                loading="lazy"
+              />
+              <div class="archive-stage__aura"></div>
+              <div class="archive-stage__number" id="archiveNumber">03</div>
+              <div class="archive-stage__caption">
+                <div>
+                  <div class="mono" style="font-size: 10px; letter-spacing: 0.2em; color: var(--gold);" id="archiveChassis">RB22 · FORD</div>
+                  <div class="mono" style="font-size: 11px; color: var(--text-soft); margin-top: 3px;" id="archiveYear">2026 SPEC</div>
+                </div>
+                <div class="pill" id="archiveTag">ACTIVE EDITION</div>
+              </div>
+            </div>
+
+            <div class="archive-panel">
+              <div>
+                <div class="edition-tabs" id="editionTabs" role="tablist" aria-label="Select archive edition"></div>
+              </div>
+              <div>
+                <div class="eyebrow" style="margin-bottom: 6px;" id="archiveEyebrow">Edition 01 / 04</div>
+                <h3 class="archive-info__title" id="archiveTitle">The New Era Number</h3>
+                <p class="archive-info__desc" id="archiveDesc"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           06 — ECOSYSTEM & PARTNERS
+           =============================================================== -->
+      <section class="section section--alt" style="padding-block: clamp(56px, 7vw, 88px);">
+        <div class="container">
+          <div class="eyebrow" data-reveal style="margin-bottom: 24px;">06 / Motorsport Ecosystem</div>
+          <div class="ecosystem-grid" id="ecosystemGrid" data-reveal></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- =================================================================
+         CLOSING STATEMENT & FOOTER
+         ================================================================= -->
+    <footer class="footer" id="contact">
+      <div class="container">
+        <div class="footer-cta" data-reveal>
+          <div class="eyebrow">07 / Next Lap</div>
+          <div class="footer-giant">
+            <span class="stroke">NEVER</span><br />
+            SECOND<span class="red">.</span>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 14px;">
+            <button type="button" class="btn btn--primary" data-open-inquiry data-cursor="CONTACT">
+              Media &amp; Sponsorship Inquiry
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                <path d="M5 12h14M13 5l7 7-7 7" />
+              </svg>
+            </button>
+            <a href="#top" class="btn btn--ghost">Back to Paddock</a>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <div class="clocks" aria-label="Live motorsport hub clocks">
+            <span>ZANDVOORT<strong id="clockZan">--:--:--</strong></span>
+            <span>MONACO<strong id="clockMon">--:--:--</strong></span>
+            <span>MILTON KEYNES<strong id="clockMk">--:--:--</strong></span>
+          </div>
+          <a href="#top" class="back-top" data-cursor="TOP">BACK TO GRID ↑</a>
+        </div>
+
+        <div class="footer-credit">
+          <span>DESIGNED &amp; BUILT BY <strong>DINESH KUMTHEKAR</strong></span>
+          <span class="footer-credit__sep" aria-hidden="true">·</span>
+          <span>© 2026</span>
+        </div>
+
+        <p class="footer-note">
+          Editorial tribute portfolio concept · Career statistics verified through the conclusion of the 2026 Formula 1 season (76 GP wins · 51 poles · 141 podiums · 3,785.5 points). Telemetry trace curves are illustrative representations.
+        </p>
+      </div>
+    </footer>
+
+    <!-- Race Dossier Lightbox Modal -->
+    <div class="modal-backdrop" id="dossierModal" role="dialog" aria-modal="true" aria-labelledby="dossierModalTitle">
+      <div class="modal-card">
+        <button type="button" class="modal-close" data-close-modal aria-label="Close dossier">✕</button>
+        <div class="dossier-modal__media">
+          <img id="dossierModalImg" src="" alt="" />
+        </div>
+        <div class="dossier-modal__body">
+          <div class="eyebrow" id="dossierModalKicker"></div>
+          <h3 class="section-title" style="font-size: clamp(2rem, 4vw, 3.2rem);" id="dossierModalTitle"></h3>
+          <div class="mono" style="font-size: 11px; color: var(--gold); margin-top: 10px; letter-spacing: 0.14em;" id="dossierModalMeta"></div>
+          <p class="dossier-modal__story" id="dossierModalStory"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Media / Partnership Inquiry Modal -->
+    <div class="modal-backdrop" id="inquiryModal" role="dialog" aria-modal="true" aria-labelledby="inquiryTitle">
+      <div class="modal-card modal-card--sm">
+        <button type="button" class="modal-close" data-close-modal aria-label="Close inquiry modal">✕</button>
+        <div class="inquiry-body" id="inquiryBody">
+          <div class="eyebrow">Direct Desk</div>
+          <h3 class="section-title" style="font-size: 2.6rem;" id="inquiryTitle">
+            Media &amp; <span class="accent">Partners</span>
+          </h3>
+          <p class="section-desc" style="margin-top: 8px; font-size: 0.9rem;">
+            Send commercial partnership, editorial feature, or sim-racing appearance briefs. (Demo form — validated locally with no network transmission.)
+          </p>
+
+          <form class="form-grid" id="inquiryForm" novalidate>
+            <div class="field">
+              <label for="inqName">Full Name</label>
+              <input id="inqName" name="name" type="text" placeholder="Alex Mercer" required />
+            </div>
+            <div class="field">
+              <label for="inqEmail">Work Email</label>
+              <input id="inqEmail" name="email" type="email" placeholder="alex@company.com" required />
+            </div>
+            <div class="field">
+              <label for="inqTopic">Inquiry Category</label>
+              <select id="inqTopic" name="topic">
+                <option value="Sponsorship / Brand Partnership">Sponsorship / Brand Partnership</option>
+                <option value="Editorial / Press Feature">Editorial / Press Feature</option>
+                <option value="Speaking &amp; Appearances">Speaking &amp; Appearances</option>
+                <option value="Team Redline / Sim Racing">Team Redline / Sim Racing</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="inqMsg">Brief Overview</label>
+              <textarea id="inqMsg" name="message" placeholder="Share timeline, campaign scope, and objectives..." required></textarea>
+            </div>
+            <p class="mono" id="inqError" style="color: var(--crimson-bright); font-size: 10.5px; display: none;"></p>
+            <button type="submit" class="btn btn--primary" style="width: 100%; margin-top: 4px;">
+              Transmit Brief →
+            </button>
+          </form>
+
+          <div class="form-success" id="inquirySuccess" style="display: none;">
+            <span class="form-success__code" id="inquiryCode">DOSSIER #MV-0000</span>
+            <h4 class="manifesto-lead" style="font-size: 2rem; margin: 0;">Brief Received.</h4>
+            <p style="color: var(--muted); font-size: 0.92rem;">
+              Your inquiry has been logged locally in this concept preview. In a production deployment this connects straight to the driver management inbox.
+            </p>
+            <button type="button" class="btn btn--ghost btn--sm" data-close-modal style="align-self: flex-start;">
+              Return to Portfolio
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modular Scripts (compatible with both file:// and HTTP servers) -->
+    <script src="js/data.js" defer></script>
+    <script src="js/live-scenes.js" defer></script>
+    <script src="js/main.js" defer></script>
+  </body>
+</html>
